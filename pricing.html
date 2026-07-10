@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Pricing — Wanaka Studio</title>
+<meta name="description" content="Wanaka Studio pricing — start free and upgrade as your games grow. Plans powered by Wanaka Credits for AI building and 3D generation." />
+<link rel="icon" href="assets/images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/pages.css?v=1" />
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="page-nav">
+  <a class="page-nav__logo" href="/"><img src="assets/images/logo.png" alt="Wanaka" /></a>
+  <nav class="page-nav__links">
+    <a href="https://wanaka.fun/myprojects">Product</a>
+    <a href="https://wanaka.fun/studio">Templates</a>
+    <a href="/#community">Community</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+  </nav>
+  <div class="page-nav__actions">
+    <a class="page-nav__signin" href="https://wanaka.fun/login">Sign in</a>
+    <a class="btn btn--primary btn--sm" href="https://wanaka.fun/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="pricing-hero wrap">
+    <span class="eyebrow">Pricing</span>
+    <h1>Plans that grow with your imagination</h1>
+    <p>Start free and make your first game today. Upgrade when your ideas get bigger. Every plan runs on Wanaka Credits that power AI building and 3D generation.</p>
+
+    <div class="billing-toggle" role="tablist" aria-label="Billing period">
+      <button class="is-active" id="billMonthly" role="tab" aria-selected="true">Monthly</button>
+      <button id="billYearly" role="tab" aria-selected="false">Yearly<span class="save-badge">2 months free</span></button>
+    </div>
+  </section>
+
+  <!-- ===== 价格卡 ===== -->
+  <section class="wrap">
+    <div class="plans">
+
+      <!-- Free -->
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <p class="plan-tagline">For trying Wanaka and shipping your first game.</p>
+        <div class="plan-price">
+          <span class="amount">$0</span>
+          <span class="period">forever</span>
+        </div>
+        <p class="plan-price-sub">No credit card required</p>
+        <a class="btn btn--ghost btn--block btn--lg" href="https://wanaka.fun/">Start free</a>
+        <ul class="plan-feats">
+          <li>Build games with AI from a text prompt</li>
+          <li>Daily Credits for AI building</li>
+          <li>Basic 3D model generation <span class="muted">(limited)</span></li>
+          <li>Access to the community template library</li>
+          <li>Publish and share games you make</li>
+          <li>Wanaka watermark on exports</li>
+          <li>Community support</li>
+        </ul>
+      </div>
+
+      <!-- Pro -->
+      <div class="plan-card plan-card--featured">
+        <span class="plan-badge">Most popular</span>
+        <div class="plan-name">Pro</div>
+        <p class="plan-tagline">For creators shipping real games regularly.</p>
+        <div class="plan-price">
+          <span class="amount" data-price-monthly="$20" data-price-yearly="$16">$20</span>
+          <span class="period" data-period-monthly="/month" data-period-yearly="/month">/month</span>
+        </div>
+        <p class="plan-price-sub" data-sub-monthly="Billed monthly" data-sub-yearly="$192 billed yearly">Billed monthly</p>
+        <a class="btn btn--primary btn--block btn--lg" href="https://wanaka.fun/">Start with Pro</a>
+        <ul class="plan-feats">
+          <li>Everything in Free, plus:</li>
+          <li>More powerful AI building model</li>
+          <li>A monthly Credit pool</li>
+          <li>More 3D generations</li>
+          <li>No watermark on exports</li>
+          <li>Private projects</li>
+          <li>Priority generation queue</li>
+          <li>Email support</li>
+        </ul>
+      </div>
+
+      <!-- Studio -->
+      <div class="plan-card">
+        <div class="plan-name">Studio</div>
+        <p class="plan-tagline">For pros and small teams going commercial.</p>
+        <div class="plan-price">
+          <span class="amount" data-price-monthly="$60" data-price-yearly="$48">$60</span>
+          <span class="period" data-period-monthly="/month" data-period-yearly="/month">/month</span>
+        </div>
+        <p class="plan-price-sub" data-sub-monthly="Billed monthly" data-sub-yearly="$576 billed yearly">Billed monthly</p>
+        <a class="btn btn--ghost btn--block btn--lg" href="https://wanaka.fun/">Start with Studio</a>
+        <ul class="plan-feats">
+          <li>Everything in Pro, plus:</li>
+          <li>Largest monthly Credit pool</li>
+          <li>Commercial use &amp; export license</li>
+          <li>Collaboration seats</li>
+          <li>Highest 3D generation limits</li>
+          <li>Priority support</li>
+          <li>Early access to new features</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Credits 说明 ===== -->
+  <section class="wrap">
+    <div class="credits">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Powered by Wanaka Credits</h2>
+        <p>Wanaka Credits are the fuel for everything AI inside Studio. The more you build, the more you use — so you always have a clear sense of what each plan gives you.</p>
+        <p>Pick a plan, get a Credit pool, and build. Run low? Top up anytime.</p>
+      </div>
+      <ul>
+        <li>Agent chat and AI building draw from your Credit pool.</li>
+        <li>3D model generation is billed separately, per generation.</li>
+        <li>Credits refresh at the start of each billing cycle.</li>
+        <li>Unused monthly Credits don't roll over.</li>
+        <li>Need more before your cycle resets? Add a Credit pack.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 加购 ===== -->
+  <section class="addons wrap">
+    <span class="eyebrow" style="display:block;text-align:center;">Add-ons</span>
+    <h2>Pay only for what you need</h2>
+    <div class="addon-grid">
+      <div class="addon"><h3>Credit packs</h3><p>Top up your Credit balance any time.</p></div>
+      <div class="addon"><h3>Extra 3D generations</h3><p>Generate more 3D models, billed per generation.</p></div>
+      <div class="addon"><h3>Commercial export</h3><p>License a project for commercial release.</p></div>
+      <div class="addon"><h3>Collaboration seats</h3><p>Add teammates to build together.</p></div>
+      <div class="addon"><h3>Remove watermark</h3><p>Ship clean exports without Wanaka branding.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details>
+      <summary>What is a Wanaka Credit?</summary>
+      <p>A Wanaka Credit is the unit we use to measure AI usage inside Studio. Talking to the AI agent and using AI building features consume Credits. Each plan comes with a Credit pool, and you can top up with Credit packs whenever you need more.</p>
+    </details>
+
+    <details>
+      <summary>What happens when I run out of Credits?</summary>
+      <p>You can keep using everything that doesn't require AI — editing, playing, and managing your games. To continue building with AI before your next cycle, add a Credit pack or upgrade your plan.</p>
+    </details>
+
+    <details>
+      <summary>Is 3D generation included in my Credits?</summary>
+      <p>3D model generation is billed separately, per generation, rather than from your Credit pool. Each plan includes a number of generations, and you can buy more as add-ons.</p>
+    </details>
+
+    <details>
+      <summary>Can I cancel anytime?</summary>
+      <p>Yes. You can cancel your subscription at any time. You'll keep access to your paid plan until the end of the current billing period, and you won't be charged again.</p>
+    </details>
+
+    <details>
+      <summary>Do unused Credits roll over?</summary>
+      <p>Monthly Credits are designed to refresh each billing cycle and don't roll over.</p>
+    </details>
+
+    <details>
+      <summary>What payment methods do you accept?</summary>
+      <p>Payments are securely processed by our payment partner, Paddle, which acts as the merchant of record. Paddle supports major credit and debit cards and other common payment methods depending on your region.</p>
+    </details>
+
+    <details>
+      <summary>How do refunds work?</summary>
+      <p>See our <a href="legal/refund.html">Refund Policy</a> for full details on eligibility and how to request a refund.</p>
+    </details>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="page-footer">
+  <div class="page-footer__inner">
+    <div class="page-footer__brand">
+      <img src="assets/images/logo.png" alt="Wanaka" />
+      <span>Anyone can make a game.</span>
+    </div>
+    <nav class="page-footer__links">
+      <a href="pricing.html">Pricing</a>
+      <a href="legal/terms.html">Terms of Service</a>
+      <a href="legal/privacy.html">Privacy Policy</a>
+      <a href="legal/refund.html">Refund Policy</a>
+      <a href="https://wanaka.fun/">Open Studio</a>
+    </nav>
+    <div class="page-footer__copy">© 2026 Wanaka Studio Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // 月/年 价格切换
+  (function () {
+    var monthly = document.getElementById('billMonthly');
+    var yearly = document.getElementById('billYearly');
+    function apply(period) {
+      var isYear = period === 'yearly';
+      monthly.classList.toggle('is-active', !isYear);
+      yearly.classList.toggle('is-active', isYear);
+      monthly.setAttribute('aria-selected', String(!isYear));
+      yearly.setAttribute('aria-selected', String(isYear));
+      document.querySelectorAll('[data-price-monthly]').forEach(function (el) {
+        el.textContent = el.getAttribute(isYear ? 'data-price-yearly' : 'data-price-monthly');
+      });
+      document.querySelectorAll('[data-sub-monthly]').forEach(function (el) {
+        el.textContent = el.getAttribute(isYear ? 'data-sub-yearly' : 'data-sub-monthly');
+      });
+    }
+    monthly.addEventListener('click', function () { apply('monthly'); });
+    yearly.addEventListener('click', function () { apply('yearly'); });
+  })();
+</script>
+</body>
+</html>

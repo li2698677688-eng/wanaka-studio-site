@@ -1,0 +1,24 @@
+skeleton.png
+size:601,878
+filter:Linear,Linear
+pma:true
+Ellipse 4326
+bounds:309,2,242,286
+offsets:5,6,252,298
+Star 1
+bounds:481,572,19,19
+Star 2
+bounds:481,551,19,19
+Vector 5288
+bounds:2,2,305,286
+offsets:44,47,372,434
+Vector 5346
+bounds:481,593,106,143
+offsets:3,7,134,161
+Vector 5347
+bounds:481,738,138,118
+offsets:7,4,151,147
+rotate:90
+image 3494-Photoroom 1
+bounds:2,290,477,586
+offsets:8,5,490,596

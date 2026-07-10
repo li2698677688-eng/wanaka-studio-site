@@ -1,0 +1,32 @@
+skeleton.png
+size:1580,543
+filter:Linear,Linear
+pma:true
+1 795
+bounds:573,2,399,260
+offsets:0,0,400,260
+2
+bounds:2,234,558,307
+offsets:1,1,560,312
+di1
+bounds:1274,254,287,304
+offsets:8,5,300,316
+rotate:90
+dixing-Photoroom 1
+bounds:2,13,301,219
+offsets:3,45,308,308
+dixing2-Photoroom 1
+bounds:985,301,214,240
+offsets:5,10,234,267
+dixing3-Photoroom 1
+bounds:305,4,266,228
+offsets:15,33,308,308
+dixing4-Photoroom 1
+bounds:974,2,298,260
+offsets:4,31,308,308
+guang
+bounds:562,264,421,277
+offsets:14,6,445,307
+yy
+bounds:1274,16,205,236
+offsets:26,48,277,310

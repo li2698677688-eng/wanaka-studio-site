@@ -1,0 +1,36 @@
+skeleton.png
+size:1602,579
+filter:Linear,Linear
+pma:true
+dizuo
+bounds:1326,51,526,274
+offsets:3,0,532,286
+rotate:90
+guang
+bounds:701,6,421,277
+offsets:14,6,445,307
+image 3518
+bounds:2,264,368,313
+offsets:17,40,400,400
+image 3519
+bounds:2,2,260,348
+offsets:71,31,400,400
+rotate:90
+juese1-Photoroom 1
+bounds:701,285,316,292
+offsets:29,51,400,400
+juese2-Photoroom 1
+bounds:372,8,264,320
+offsets:59,36,400,400
+rotate:90
+juese3-Photoroom 1
+bounds:372,274,327,303
+offsets:37,54,400,400
+juese4-Photoroom 1
+bounds:1019,288,289,305
+offsets:50,56,400,400
+rotate:90
+yy
+bounds:1124,105,181,175
+offsets:33,48,262,264
+rotate:90

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Wanaka Studio — Build Games With AI</title>
+<meta name="description" content="Describe your game idea, pick a template, and let AI handle the rest." />
+<link rel="icon" href="assets/images/favicon.svg" />
+<link rel="preload" as="image" href="assets/images/v3/beijing.webp" />
+<link rel="preload" as="image" href="assets/images/v3/zhuomian.webp" />
+<link rel="preload" as="image" href="assets/images/v3/dian_nao.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css?v=15" />
+</head>
+<body>
+
+<div class="scaler" id="scaler">
+<div class="stage-frame" id="stageFrame">
+
+<!-- 顶部导航（在 stage-frame 内 absolute，跟随等比缩放） -->
+<header class="nav">
+  <a class="nav-logo" href="/">
+    <img src="assets/images/logo.png" alt="Wanaka" />
+  </a>
+  <nav class="nav-links">
+    <a href="https://wanaka.fun/myprojects">Product</a>
+    <a href="https://wanaka.fun/studio">Templates</a>
+    <a href="#community">Community</a>
+    <a href="pricing.html">Pricing</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-signin" href="https://wanaka.fun/login">Sign in</a>
+    <a class="nav-cta" href="https://wanaka.fun/" data-portal>Start free</a>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- Hero 文案：左侧主视觉，不随 camera 缩放，聚焦时淡出 -->
+  <section class="hero" id="hero">
+    <a class="hero-badge" href="#ai">
+      <span class="hero-badge-spark">✨</span> New: AI Game Builder is here
+    </a>
+    <h1 class="hero-title">Build Games<br/>With AI</h1>
+    <p class="hero-sub">Describe your game idea, pick a template,<br/>and let AI handle the rest.</p>
+    <div class="hero-actions">
+      <a class="hero-cta hero-cta--primary" href="https://wanaka.fun/" data-portal>Start Creating</a>
+      <a class="hero-cta hero-cta--ghost" href="https://test.wanaka.fun/play/e3c49209-885a-435c-b7cc-833a80d38d35?gdCacheBurst=1777536601" target="_blank" rel="noopener">▶ Watch Demo</a>
+    </div>
+  </section>
+
+  <!-- 相机层：做 zoom-in / dolly 效果。包裹墙 + 世界，小猫在外层不受影响 -->
+  <div class="camera" id="camera">
+
+  <!-- 远景：墙 + 海报，视差慢 -->
+  <div class="wall-layer" id="wallLayer"></div>
+
+  <!-- 近景世界：桌子 + 站点，视差 1:1（小猫踩在这上面） -->
+  <div class="world" id="world">
+    <div class="desk-layer">
+      <div class="desk-top"></div>
+      <div class="desk-front"></div>
+    </div>
+    <!-- 桌面聚光 + 远近光影（不跟 world 横移，粘在屏幕上方便打光） -->
+    <div class="desk-shade"></div>
+
+    <!-- 桌面装饰物（v3）：按 world 横向位置粗略摆放，后续可在 ?edit=1 微调 -->
+    <div class="decor-layer">
+      <!-- Section 1 旁：电脑左边台灯 + 前面咖啡杯 + 桌面散物 -->
+      <img class="decor decor--lamp"     src="assets/images/v3/tai_deng.png" alt="" draggable="false" />
+      <img class="decor decor--coffee"   src="assets/images/v3/ka_fei.png"   alt="" draggable="false" />
+      <img class="decor decor--w1"       src="assets/images/v3/w_1.png"      alt="" draggable="false" />
+      <img class="decor decor--w2"       src="assets/images/v3/w_2.png"      alt="" draggable="false" />
+      <!-- Section 2 旁：散落卡带 + 耳机 -->
+      <img class="decor decor--kadai"    src="assets/images/v3/kadai.png"    alt="" draggable="false" />
+      <img class="decor decor--earphone" src="assets/images/v3/er_ji.png"    alt="" draggable="false" />
+      <!-- Section 3 旁：贴纸 + 板子 -->
+      <img class="decor decor--sticker"  src="assets/images/v3/tie_zhi.png"  alt="" draggable="false" />
+      <img class="decor decor--board"    src="assets/images/v3/ban_zi.png"   alt="" draggable="false" />
+      <!-- Section 4 旁：笔筒 + 铅笔 + 图纸 -->
+      <img class="decor decor--pencase"  src="assets/images/v3/bi_tong.png"  alt="" draggable="false" />
+      <img class="decor decor--pencil"   src="assets/images/v3/qian_bi.png"  alt="" draggable="false" />
+      <img class="decor decor--blueprint" src="assets/images/v3/tu_zhi.png"  alt="" draggable="false" />
+      <!-- Section 5 旁：计算器 + 马克杯 + 板子2 -->
+      <img class="decor decor--calc"     src="assets/images/v3/ji_suan_qi.png" alt="" draggable="false" />
+      <img class="decor decor--mug"      src="assets/images/v3/bei_zi.png"   alt="" draggable="false" />
+      <img class="decor decor--board2"   src="assets/images/v3/ban_zi2.png"  alt="" draggable="false" />
+      <!-- 新增装饰：书堆 / 红花盆栽 / 红色掌机 / 游戏机+手柄 -->
+      <img class="decor decor--books"    src="assets/images/v3/books.png"    alt="" draggable="false" />
+      <img class="decor decor--plant"    src="assets/images/v3/plant.png"    alt="" draggable="false" />
+      <img class="decor decor--gameboy"  src="assets/images/v3/gameboy.png"  alt="" draggable="false" />
+      <img class="decor decor--console"  src="assets/images/v3/console.png"  alt="" draggable="false" />
+    </div>
+
+    <!-- 电脑站 -->
+    <div class="station station--computer" id="stationComputer">
+      <img class="station-art" src="assets/images/v3/dian_nao.webp" alt="Wanaka Games computer" draggable="false" />
+      <video class="station-screen-video" id="stationScreenVideo"
+             src="assets/videos/planet-zoom.mp4"
+             muted playsinline preload="metadata"></video>
+      <video class="station-screen-video station-screen-video--secondary" id="stationScreenVideo2"
+             src="assets/videos/yulan-preview.mp4"
+             muted loop playsinline preload="metadata"></video>
+      <a class="station-hotspot"
+         href="https://test.wanaka.fun/play/f726c563-1ce7-4adc-8326-163527bcf38b?gdCacheBurst=1776773252"
+         target="_blank" rel="noopener"
+         aria-label="Play the tutorial game"></a>
+    </div>
+
+    <!-- Section 2 模板 -->
+    <div class="station station--templates" id="stationTemplates">
+      <h2 class="section-title">Start from a template or describe your idea</h2>
+      <p class="section-sub">Pick a game template to customize, or type a prompt and let AI generate the project structure for you.</p>
+      <div class="cartridges-wrap">
+        <div class="cartridges-row">
+          <img src="assets/images/v3/1.png" alt="" draggable="false" />
+          <img src="assets/images/v3/2.png" alt="" draggable="false" />
+          <img src="assets/images/v3/3.png" alt="" draggable="false" />
+          <img src="assets/images/v3/4.png" alt="" draggable="false" />
+          <img src="assets/images/v3/5.png" alt="" draggable="false" />
+        </div>
+        <button class="cart-hotspot"
+          data-game="restaurant"
+          data-title="Sweet Baker"
+          data-display-title="Busy Restaurant"
+          data-bubble="Casual cooking & restaurant template"
+          data-desc="Bake, serve, and grow your dream restaurant. A cozy, feel-good template for relaxed gameplay."
+          data-cart="assets/images/figma/cartridges/cart-restaurant.webp"
+          data-video="assets/videos/3.mp4"
+          data-poster="assets/videos/3.webp"
+          data-play="https://test.wanaka.fun/templates/54cd4367-8df4-4bb7-bdf0-5aec0f1d34ce/game_preview/index.html"
+          aria-label="Sweet Baker"></button>
+        <button class="cart-hotspot"
+          data-game="island"
+          data-title="Island Builder"
+          data-display-title="My dream island"
+          data-bubble="Open-world sandbox template"
+          data-desc="Gather resources, build freely, and shape your island from scratch — like Minecraft, but sunnier."
+          data-cart="assets/images/figma/cartridges/cart-island.webp"
+          data-video="assets/videos/1.mp4"
+          data-poster="assets/videos/1.webp"
+          data-play="https://test.wanaka.fun/templates/dad22ff3-36bb-4dfa-ae5e-497c0e261d7c/game_preview/index.html"
+          aria-label="Island Builder"></button>
+        <button class="cart-hotspot"
+          data-game="bunny"
+          data-title="Bubble Party"
+          data-display-title="Bunny Park Run"
+          data-bubble="Multiplayer obstacle course template."
+          data-desc="Race to the finish, collect hearts, and beat others — all set up for you. Just remix, tweak, and make it yours."
+          data-cart="assets/images/figma/cartridges/cart-bunny.webp"
+          data-video="assets/videos/2.mp4"
+          data-poster="assets/videos/2.webp"
+          data-play="https://test.wanaka.fun/templates/3e448bed-292c-485b-aec3-0959cf9231c4/game_preview/index.html"
+          aria-label="Bubble Party"></button>
+        <button class="cart-hotspot"
+          data-game="racing"
+          data-title="Racing Game"
+          data-display-title="Racing at night"
+          data-bubble="Fun racing template"
+          data-desc="Pick your car, hit the track, and race to the finish. Fully customizable circuits and characters."
+          data-cart="assets/images/figma/cartridges/cart-racing.webp"
+          data-video="assets/videos/4.mp4"
+          data-poster="assets/videos/4.webp"
+          data-play="https://test.wanaka.fun/templates/3ef9941c-2aeb-4b38-ad41-d005a1d8f5e0/game_preview/index.html"
+          aria-label="Racing Game"></button>
+        <button class="cart-hotspot"
+          data-game="horror"
+          data-title="Parkour Run"
+          data-display-title="Horror castle"
+          data-bubble="Horror exploration template"
+          data-desc="Wander through a dark, trap-filled space. Search for clues, uncover secrets, and find a way out — if you can."
+          data-cart="assets/images/figma/cartridges/cart-horror.webp"
+          data-video="assets/videos/5.mp4"
+          data-poster="assets/videos/5.webp"
+          data-play="https://test.wanaka.fun/templates/90ae2885-56a1-4249-9f72-20d23f335987/game_preview/index.html"
+          aria-label="Parkour Run"></button>
+      </div>
+      <div class="prompt-bar">
+        <input type="text" id="promptInput" placeholder="Design a city builder" autocomplete="off" />
+        <div class="prompt-chips" id="promptChips"></div>
+        <button type="button" class="prompt-create" id="promptCreate" data-portal>↑ Create</button>
+      </div>
+    </div>
+
+    <!-- Section 3 社区 -->
+    <div class="station station--community" id="stationCommunity">
+      <h2 class="section-title">Explore games by the community</h2>
+      <p class="section-sub">Play, remix, and get inspired by what others have built on Wanaka Studio.</p>
+      <div class="community-grid-wrap">
+        <div class="community-shelf-row">
+          <div class="community-game">
+            <a class="game-card" data-game="1"  aria-label="Play Floor Frenzy Shooter" href="https://test.wanaka.fun/templates/40785e2e-4c9c-4adc-9798-82311aad40aa/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Liz</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="2"  aria-label="Play Farm Empire: Chicken Tycoon" href="https://test.wanaka.fun/templates/651de0e2-1202-4e7a-804b-7cd589433709/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Rabbit</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="3"  aria-label="Play Ruins of Rage" href="https://test.wanaka.fun/templates/0e36a40a-a89b-4e2a-a49a-60f63e084fdc/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Bowie</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="4"  aria-label="Play Fortress of Horror" href="https://test.wanaka.fun/templates/90ae2885-56a1-4249-9f72-20d23f335987/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Hongfei</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="5"  aria-label="Play Beast Merge Legend" href="https://test.wanaka.fun/templates/3cc38f1b-4915-400a-a694-42c2bcd4fcfc/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Chai</span>
+          </div>
+          <img class="community-shelf" src="assets/images/v2/shelf.png" alt="" draggable="false" />
+        </div>
+        <div class="community-shelf-row">
+          <div class="community-game">
+            <a class="game-card" data-game="6"  aria-label="Play Endless City Sprint" href="https://test.wanaka.fun/templates/418c6de0-1390-40e1-b545-2ca64216b54c/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Shaun</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="7"  aria-label="Play Soccer Showdown" href="https://test.wanaka.fun/templates/fe009243-0064-4bd5-ae51-b8fd82b60e28/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Bella</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="8"  aria-label="Play Kitty Bounce" href="https://test.wanaka.fun/templates/0f8cad37-11f2-4239-b109-4bbb518be5a2/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Leo</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="9"  aria-label="Play Space Builder" href="https://test.wanaka.fun/templates/54cd4367-8df4-4bb7-bdf0-5aec0f1d34ce/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Stefania</span>
+          </div>
+          <div class="community-game">
+            <a class="game-card" data-game="10" aria-label="Play BlastZone Brawl" href="https://test.wanaka.fun/templates/b6e52337-2c09-4c22-8bd5-815204f96895/game_preview/index.html" target="_blank" rel="noopener"></a>
+            <span class="cart-focus-author"><span class="cart-focus-avatar"></span>Umo</span>
+          </div>
+          <img class="community-shelf" src="assets/images/v2/shelf.png" alt="" draggable="false" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4 生成器 -->
+    <div class="station station--generators" id="stationGenerators">
+      <h2 class="section-title">Generate characters &amp; animations with AI</h2>
+      <p class="section-sub">From a text prompt to production-ready 3D assets — characters, animations, textures, and entire worlds.</p>
+      <div class="ph-platforms">
+        <div class="platform" data-bubble="moxing">
+          <button class="platform-bubble" type="button" aria-expanded="false">
+            <span class="platform-bubble-title">AI Character Creator</span>
+            <span class="platform-bubble-desc">Generate stylized 3D characters from just a text prompt.</span>
+          </button>
+          <canvas class="platform-spine" data-spine="moxing" width="320" height="320"></canvas>
+        </div>
+        <div class="platform" data-bubble="guge">
+          <button class="platform-bubble" type="button" aria-expanded="false">
+            <span class="platform-bubble-title">Animation Generator</span>
+            <span class="platform-bubble-desc">Turn a description into rigged, looping character animations.</span>
+          </button>
+          <canvas class="platform-spine" data-spine="guge" width="320" height="320"></canvas>
+        </div>
+        <div class="platform" data-bubble="caizhi">
+          <button class="platform-bubble" type="button" aria-expanded="false">
+            <span class="platform-bubble-title">Texture &amp; Material AI</span>
+            <span class="platform-bubble-desc">Auto-generate PBR textures, materials and environment maps.</span>
+          </button>
+          <canvas class="platform-spine" data-spine="caizhi" width="320" height="320"></canvas>
+        </div>
+        <div class="platform" data-bubble="dixing">
+          <button class="platform-bubble" type="button" aria-expanded="false">
+            <span class="platform-bubble-title">World Builder</span>
+            <span class="platform-bubble-desc">Describe a scene and get a fully furnished 3D environment.</span>
+          </button>
+          <canvas class="platform-spine" data-spine="dixing" width="320" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5 终点 CTA -->
+    <div class="station station--end" id="stationEnd">
+      <div class="end-content">
+        <h2 class="end-title">Ready to build your game?</h2>
+        <p class="end-sub">Free to start. No credit card required.</p>
+        <a class="end-cta" href="https://wanaka.fun/" data-portal>Get Started Free</a>
+      </div>
+      <img class="end-pencils" src="assets/images/v2/pencils-mug.png" alt="" draggable="false" />
+      <canvas class="end-portal" data-spine="men" data-spine-portal width="480" height="640"></canvas>
+    </div>
+  </div>
+
+  <!-- 小猫放在 camera 内（跟电脑一起被 zoom，但不跟随 world 横移） -->
+  <canvas class="cat-runner" id="catRunner" width="640" height="600"></canvas>
+  <div class="cat-bubble" id="catBubble" role="status" aria-live="polite"></div>
+  </div><!-- /camera -->
+
+  <!-- 卡带聚焦层：HTML 拼装；卡带本体用 Figma 5 张光晕卡带 PNG -->
+  <div class="cart-focus" id="cartFocus" aria-hidden="true">
+    <div class="cart-focus-backdrop"></div>
+    <div class="cart-focus-stage">
+      <!-- 桌面背景（虚化） -->
+      <div class="cart-focus-desk"></div>
+      <!-- 全屏模糊蒙版 -->
+      <div class="cart-focus-veil"></div>
+
+      <!-- 卡带（带光晕的 PNG，居中下方） -->
+      <img class="cart-focus-cart" id="cartFocusCart" src="assets/images/figma/cartridges/cart-bunny.webp" alt="" draggable="false" />
+
+      <!-- 视频框（弹窗主体） -->
+      <div class="cart-focus-card">
+        <h3 class="cart-focus-title" id="cartFocusTitle">Bunny Park Run</h3>
+        <div class="cart-focus-video">
+          <video class="cart-focus-video-img" id="cartFocusVideo" src="assets/videos/2.mp4" poster="assets/videos/2.webp" muted loop playsinline autoplay preload="metadata"></video>
+          <button class="cart-focus-play" id="cartFocusPlay" type="button" aria-label="Play">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7V3z" fill="#222"/></svg>
+            <span>Play</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hover 提示卡（左下，气泡指向小猫） -->
+      <div class="cart-focus-bubble" role="note">
+        <h4 class="cart-focus-bubble-title" id="cartFocusBubbleTitle">Multiplayer obstacle course template.</h4>
+        <p class="cart-focus-bubble-desc" id="cartFocusBubbleDesc">Race to the finish, collect hearts, and beat others — all set up for you. Just remix, tweak, and make it yours.</p>
+      </div>
+
+      <!-- 小猫架杆 -->
+      <div class="cart-focus-pole"></div>
+      <!-- spine 小猫 -->
+      <canvas class="cart-focus-cat" id="cartFocusCat" width="320" height="600"></canvas>
+
+      <!-- 关闭 × -->
+      <button class="cart-focus-close" id="cartFocusClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 传送门弹窗（点 Start free / Start Creating / Get Started Free 触发） -->
+  <div class="portal-modal" id="portalModal" aria-hidden="true">
+    <div class="portal-modal-backdrop"></div>
+    <div class="portal-modal-card" role="dialog" aria-labelledby="portalTitle">
+      <div class="portal-bubble">
+        <p id="portalTitle">Are you ready to embark<br/>on an adventure?</p>
+      </div>
+      <div class="portal-stage">
+        <img class="portal-cat" src="assets/images/v3/portal-cat.gif" alt="" draggable="false" />
+        <img class="portal-platform" src="assets/images/v3/portal-platform.png" alt="" draggable="false" />
+      </div>
+      <a class="portal-yes" href="https://wanaka.fun/">Yes</a>
+      <button class="portal-later" type="button" data-portal-close>Later</button>
+    </div>
+  </div>
+
+  <!-- 注册/登录 弹窗（示意） -->
+  <div class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-modal-backdrop"></div>
+    <div class="auth-modal-card" role="dialog" aria-labelledby="authTitle">
+      <button class="auth-modal-close" id="authModalClose" aria-label="Close">×</button>
+      <h3 class="auth-modal-title" id="authTitle">Welcome to Wanaka</h3>
+      <p class="auth-modal-sub">Sign up or log in to start building.</p>
+      <div class="auth-modal-actions">
+        <a class="auth-modal-cta" href="https://wanaka.fun" target="_blank" rel="noopener">Sign up free</a>
+        <a class="auth-modal-link" href="https://wanaka.fun/login" target="_blank" rel="noopener">I already have an account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <button class="arrow arrow--prev" id="arrowPrev" aria-label="Walk left">
+    <svg viewBox="0 0 24 24"><path d="M19 12H7M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="arrow arrow--next" id="arrowNext" aria-label="Walk right">
+    <svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="hint" id="hint">Scroll · swipe · ← → · A/S/D/W to walk</div>
+
+  <!-- Debug 面板：仅 ?debug=1 时显示 -->
+  <div class="debug-panel" id="debugPanel" aria-hidden="true">
+    <div class="debug-row">
+      <span class="debug-label">progress</span>
+      <span class="debug-value" id="debugProgress">0.0000</span>
+    </div>
+    <div class="debug-row">
+      <span class="debug-label">world-p</span>
+      <span class="debug-value" id="debugWorldP">0.0000</span>
+    </div>
+    <div class="debug-row">
+      <span class="debug-label">focus</span>
+      <span class="debug-value" id="debugFocus">0.0000</span>
+    </div>
+    <input type="range" id="debugSlider" min="0" max="1" step="0.001" value="0" />
+    <div class="debug-jumps">
+      <button data-jump="0">0</button>
+      <button data-jump="0.055">.055</button>
+      <button data-jump="0.25">.25</button>
+      <button data-jump="0.5">.5</button>
+      <button data-jump="0.75">.75</button>
+      <button data-jump="1">1</button>
+    </div>
+    <div class="debug-hint">drag slider · ?debug=1</div>
+  </div>
+</main>
+
+</div><!-- /.stage-frame -->
+</div><!-- /.scaler -->
+
+<!-- 移动端竖屏提示：触摸设备 + 竖屏时显示 -->
+<div class="rotate-hint" role="dialog" aria-label="Please rotate your device">
+  <div class="rotate-hint-inner">
+    <svg class="rotate-hint-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="22" y="6" width="20" height="36" rx="3" />
+      <circle cx="32" cy="38" r="1.2" fill="currentColor" stroke="none" />
+      <path d="M50 30 a18 18 0 0 1 -18 22" />
+      <polyline points="52 22 50 30 42 28" />
+    </svg>
+    <p class="rotate-hint-title">Please rotate your device</p>
+    <p class="rotate-hint-sub">This experience is best viewed in landscape.</p>
+  </div>
+</div>
+
+<script defer src="vendor/spine-webgl.js?v=1"></script>
+<script defer src="js/cat-spine.js?v=4"></script>
+<script defer src="js/modal-cat-spine.js?v=2"></script>
+<script defer src="js/spine-stations.js?v=4"></script>
+<script defer src="js/main.js?v=7"></script>
+<script>
+  if (new URLSearchParams(location.search).get("edit") === "1") {
+    var s = document.createElement("script");
+    s.src = "https://setup.bowie.top/position-editor.js";
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+</script>
+
+<!-- 极简页脚：固定在视口底部（多数比例下落在舞台黑边区），承载法务隐蔽入口 -->
+<footer id="homeFooter" style="position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:center;padding:9px 16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:rgba(243,239,230,0.45);background:rgba(12,10,9,0.78);backdrop-filter:blur(6px);border-top:1px solid rgba(243,239,230,0.08);pointer-events:none;">
+  <span>© 2026 Wanaka Studio</span>
+  <a href="pricing.html" style="color:rgba(243,239,230,0.72);pointer-events:auto;">Pricing</a>
+  <a href="legal/terms.html" style="color:rgba(243,239,230,0.72);pointer-events:auto;">Terms</a>
+  <a href="legal/privacy.html" style="color:rgba(243,239,230,0.72);pointer-events:auto;">Privacy</a>
+  <a href="legal/refund.html" style="color:rgba(243,239,230,0.72);pointer-events:auto;">Refund</a>
+</footer>
+</body>
+</html>

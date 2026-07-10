@@ -1,0 +1,173 @@
+{
+"skeleton": {
+	"hash": "fx20/E+4NC0",
+	"spine": "4.2.43",
+	"x": -230,
+	"y": -45.48,
+	"width": 733.52,
+	"height": 628,
+	"images": "",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone2", "parent": "root", "x": 6.36, "y": 296.87, "scaleX": 1.0801, "scaleY": 1.4601 },
+	{ "name": "bone", "parent": "bone2", "x": 2.11, "y": -3.45 },
+	{ "name": "Ellipse 4326", "parent": "root", "x": 9.86, "y": 305.26, "scaleX": 1.5164, "scaleY": 1.5164 },
+	{ "name": "image 3494-Photoroom 1", "parent": "root", "length": 310.23, "rotation": 89.17, "x": 8.57, "y": 125.07 },
+	{
+		"name": "Vector 5288",
+		"parent": "root",
+		"length": 221.85,
+		"rotation": 31.48,
+		"x": 123.44,
+		"y": 42.41,
+		"scaleX": 1.2174,
+		"scaleY": 1.2174
+	},
+	{ "name": "Ellipse 4327", "parent": "root", "x": 6.98, "y": 318.2, "scaleX": 1.6956, "scaleY": 1.9081 }
+],
+"slots": [
+	{ "name": "Vector 5288", "bone": "Vector 5288", "attachment": "Vector 5288" },
+	{ "name": "Ellipse 4327", "bone": "Ellipse 4327", "color": "ffffff9e", "attachment": "Ellipse 4326" },
+	{ "name": "image 3494-Photoroom 1", "bone": "image 3494-Photoroom 1", "attachment": "image 3494-Photoroom 1" },
+	{ "name": "Ellipse 4326", "bone": "Ellipse 4326", "attachment": "Ellipse 4326" },
+	{ "name": "Star 1", "bone": "bone", "attachment": "Star 1" },
+	{ "name": "Star 6", "bone": "bone", "attachment": "Star 1" },
+	{ "name": "Star 3", "bone": "bone", "attachment": "Star 1" },
+	{ "name": "Star 7", "bone": "bone", "attachment": "Star 1" },
+	{ "name": "Star 2", "bone": "bone", "attachment": "Star 2" },
+	{ "name": "Star 5", "bone": "bone", "attachment": "Star 2" },
+	{ "name": "Star 4", "bone": "bone", "attachment": "Star 2" },
+	{ "name": "Star 8", "bone": "bone", "attachment": "Star 2" },
+	{ "name": "Vector 5346", "bone": "bone", "attachment": "Vector 5346" },
+	{ "name": "Vector 5348", "bone": "bone", "attachment": "Vector 5346" },
+	{ "name": "Vector 5350", "bone": "bone", "attachment": "Vector 5346" },
+	{ "name": "Vector 5347", "bone": "bone", "attachment": "Vector 5347" },
+	{ "name": "Vector 5349", "bone": "bone", "attachment": "Vector 5347" },
+	{ "name": "Vector 5351", "bone": "bone", "attachment": "Vector 5347" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Ellipse 4326": {
+				"Ellipse 4326": { "x": 5.56, "y": -12.24, "scaleX": 1.0371, "scaleY": 1.0742, "width": 252, "height": 298 }
+			},
+			"Ellipse 4327": {
+				"Ellipse 4326": { "x": 5.56, "y": -12.24, "width": 252, "height": 298 }
+			},
+			"image 3494-Photoroom 1": {
+				"image 3494-Photoroom 1": { "x": 159.52, "y": -4.11, "rotation": -89.17, "width": 490, "height": 596 }
+			},
+			"Star 1": {
+				"Star 1": { "x": -65.02, "y": 3.93, "scaleX": 0.6693, "scaleY": 0.6693, "width": 19, "height": 19 }
+			},
+			"Star 2": {
+				"Star 2": { "x": -5.6, "y": 96.49, "width": 19, "height": 19 }
+			},
+			"Star 3": {
+				"Star 1": { "x": -18.42, "y": -82.95, "scaleX": 0.4328, "scaleY": 0.4328, "width": 19, "height": 19 }
+			},
+			"Star 4": {
+				"Star 2": { "x": 86.03, "y": -36.21, "scaleX": 0.5258, "scaleY": 0.5258, "width": 19, "height": 19 }
+			},
+			"Star 5": {
+				"Star 2": { "x": 60.36, "y": 26.98, "width": 19, "height": 19 }
+			},
+			"Star 6": {
+				"Star 1": { "x": -87.93, "y": -40.3, "scaleX": 0.6693, "scaleY": 0.6693, "width": 19, "height": 19 }
+			},
+			"Star 7": {
+				"Star 1": { "x": 13.92, "y": 52.34, "scaleX": 0.4328, "scaleY": 0.4328, "width": 19, "height": 19 }
+			},
+			"Star 8": {
+				"Star 2": { "x": -37.19, "y": 14.74, "scaleX": 0.3315, "scaleY": 0.3315, "width": 19, "height": 19 }
+			},
+			"Vector 5288": {
+				"Vector 5288": { "x": 183.23, "y": 57.6, "rotation": -31.48, "width": 372, "height": 434 }
+			},
+			"Vector 5346": {
+				"Vector 5346": { "x": -14.87, "y": 58.25, "width": 134, "height": 161 }
+			},
+			"Vector 5347": {
+				"Vector 5347": { "x": -67.34, "y": 8.72, "width": 151, "height": 147 }
+			},
+			"Vector 5348": {
+				"Vector 5346": { "x": -31.13, "y": -43.92, "rotation": 139.69, "width": 134, "height": 161 }
+			},
+			"Vector 5349": {
+				"Vector 5347": { "x": 33.15, "y": -54.15, "rotation": 137.02, "width": 151, "height": 147 }
+			},
+			"Vector 5350": {
+				"Vector 5346": { "x": 66.82, "y": -6.33, "rotation": -110.94, "width": 134, "height": 161 }
+			},
+			"Vector 5351": {
+				"Vector 5347": { "x": 49.66, "y": 50.63, "rotation": -122.34, "width": 151, "height": 147 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"Ellipse 4326": {
+				"rgba": [
+					{
+						"color": "ffffffff",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.54 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff8a",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.54, 0.556, 1 ]
+					},
+					{
+						"time": 0.6667,
+						"color": "ffffffff",
+						"curve": [ 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 0.54 ]
+					},
+					{
+						"time": 1,
+						"color": "ffffff8a",
+						"curve": [ 1.111, 1, 1.222, 1, 1.111, 1, 1.222, 1, 1.111, 1, 1.222, 1, 1.111, 0.54, 1.222, 1 ]
+					},
+					{ "time": 1.3333, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"bone": {
+				"rotate": [
+					{},
+					{ "time": 1.3333, "value": 365 }
+				]
+			},
+			"Ellipse 4326": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1.266, 0.111, 1, 0.222, 1.148 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 1.266,
+						"y": 1.148,
+						"curve": [ 0.444, 1.266, 0.556, 1, 0.444, 1.148, 0.556, 1 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 1, 0.889, 1.266, 0.778, 1, 0.889, 1.148 ]
+					},
+					{
+						"time": 1,
+						"x": 1.266,
+						"y": 1.148,
+						"curve": [ 1.111, 1.266, 1.222, 1, 1.111, 1.148, 1.222, 1 ]
+					},
+					{ "time": 1.3333 }
+				]
+			}
+		}
+	}
+}
+}
